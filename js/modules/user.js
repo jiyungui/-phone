@@ -489,25 +489,26 @@ function bindUserFormEvents(container) {
     };
   }
 
-  // 保存 User 身份
+   // 保存 User 身份
   const saveBtn = container.querySelector('#btn-save-user-persona');
   if (saveBtn) {
     saveBtn.onclick = () => {
-      const name = container.querySelector('#form-user-name').value.trim();
+      const nameInput = container.querySelector('#form-user-name');
+      const name = nameInput ? nameInput.value.trim() : '';
       if (!name) {
         alert('请输入身份姓名');
         return;
       }
 
       userDraft.name = name;
-      userDraft.gender = container.querySelector('#form-user-gender').value;
-      userDraft.birthDate = container.querySelector('#form-user-birth').value;
-      userDraft.occupation = container.querySelector('#form-user-occ').value.trim();
-      userDraft.detailedInfo = container.querySelector('#form-user-detailed-info').value.trim();
-      userDraft.catchphrase = container.querySelector('#form-user-catchphrase').value.trim();
-      userDraft.likesAndDislikes = container.querySelector('#form-user-likes').value.trim();
-      userDraft.dressStyle = container.querySelector('#form-user-dress').value.trim();
-      userDraft.appearance = container.querySelector('#form-user-appear').value.trim();
+      userDraft.gender = container.querySelector('#form-user-gender')?.value || '保密';
+      userDraft.birthDate = container.querySelector('#form-user-birth')?.value || '2000-01-01';
+      userDraft.occupation = container.querySelector('#form-user-occ')?.value.trim() || '';
+      userDraft.detailedInfo = container.querySelector('#form-user-detailed-info')?.value.trim() || '';
+      userDraft.catchphrase = container.querySelector('#form-user-catchphrase')?.value.trim() || '';
+      userDraft.likesAndDislikes = container.querySelector('#form-user-likes')?.value.trim() || '';
+      userDraft.dressStyle = container.querySelector('#form-user-dress')?.value.trim() || '';
+      userDraft.appearance = container.querySelector('#form-user-appear')?.value.trim() || '';
 
       const list = getStoredUserPersonasFull();
       if (editingUserId) {

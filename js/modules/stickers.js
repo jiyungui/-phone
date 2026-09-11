@@ -32,6 +32,15 @@ export function getStickerVault() {
   return stored;
 }
 
+// ✨ 补齐保存表情包数据函数
+export function saveStickerVault(vault) {
+  try {
+    localStorage.setItem('mini_sticker_vault', JSON.stringify(vault));
+  } catch (e) {
+    console.error('Failed to save sticker vault:', e);
+  }
+}
+
 // 渲染表情包中枢主页面
 export function renderStickersGalleryView(container) {
   const vault = getStickerVault();
