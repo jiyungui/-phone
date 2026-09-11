@@ -1078,17 +1078,17 @@ function openCharacterSelectModal(onSelect) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <ul class="sheet-options-list" style="padding-bottom: 16px;">
+          <ul class="sheet-options-list" style="padding-bottom: 16px;">
         ${characters.map((c, i) => `
-          <li class="sheet-option-item" data-pick-idx="${i}" style="gap: 10px;">
-            <div style="width: 36px; height: 36px; border-radius: 6px; border: 1px solid #111; overflow: hidden; background: #F7F7F7; flex-shrink: 0; display:flex; align-items:center; justify-content:center;">
-              ${c.avatarUrl ? `<img src="${c.avatarUrl}" style="width:100%;height:100%;object-fit:cover;" />` : `<span style="font-size:9px;font-weight:700;">${c.name.slice(0,2)}</span>`}
+          <li class="sheet-option-item" data-pick-idx="${i}" style="display:flex; align-items:center; gap: 10px; padding: 8px 12px; cursor: pointer;">
+            <div style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid #EBEBEB; overflow: hidden; background: #F7F7F7; flex-shrink: 0; display:flex; align-items:center; justify-content:center;">
+              ${c.avatarUrl ? `<img src="${c.avatarUrl}" style="width:100%;height:100%;object-fit:cover;" />` : `<span style="font-size:10px;font-weight:700;color:#666;">${c.name.slice(0,2)}</span>`}
             </div>
-            <div style="display:flex; flex-direction:column; gap:1px; flex:1;">
-              <span style="font-size:12.5px; font-weight:800; color:#111;">${c.name}</span>
-              <span style="font-size:9.5px; color:#888;">${c.occupation || c.residence || '角色档案就绪'}</span>
+            <div style="display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; overflow:hidden;">
+              <span style="font-size:12.5px; font-weight:700; color:#111; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${c.name}</span>
+              <span style="font-size:9.5px; color:#888; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${c.occupation || c.residence || '角色档案就绪'}</span>
             </div>
-            <button class="api-btn api-btn-primary" style="width:auto; padding:3px 10px; font-size:10px; pointer-events:none;">选择</button>
+            <span style="flex-shrink:0; font-size:10px; font-weight:700; background:#111; color:#FFF; padding:4px 12px; border-radius:999px; pointer-events:none;">选择</span>
           </li>
         `).join('')}
       </ul>

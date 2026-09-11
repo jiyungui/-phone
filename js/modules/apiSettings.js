@@ -550,18 +550,23 @@ function renderApiSection() {
         <span id="btn-fetch-models-text">拉取可用模型 (Fetch Models)</span>
       </button>
 
-      <div class="form-group">
+          <div class="form-group">
         <label class="form-label">当前所选模型 (Model ID)</label>
         ${
           pulledModelsList.length > 0
             ? `
-          <select class="form-input" id="cfg-model-select">
-            ${pulledModelsList.map((m) => `<option value="${m}" ${m === config.model ? "selected" : ""}>${m}</option>`).join("")}
-            <option value="__custom__">+ 手动输入其它模型...</option>
-          </select>
+          <div style="position:relative; width:100%;">
+            <select class="form-input" id="cfg-model-select" style="width:100%; height:38px; padding:0 30px 0 10px; appearance:none; -webkit-appearance:none; background:#FFF; border:1.2px solid #E5E5E5; border-radius:8px; font-size:12px; font-weight:600; color:#111; outline:none; text-overflow:ellipsis;">
+              ${pulledModelsList.map((m) => `<option value="${m}" ${m === config.model ? "selected" : ""}>${m}</option>`).join("")}
+              <option value="__custom__">+ 手动输入其它模型...</option>
+            </select>
+            <div style="position:absolute; right:10px; top:50%; transform:translateY(-50%); pointer-events:none; color:#888; display:flex; align-items:center;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
         `
             : `
-          <input type="text" class="form-input" id="cfg-model" value="${config.model}" placeholder="例如 deepseek-chat / gpt-4o" />
+          <input type="text" class="form-input" id="cfg-model" value="${config.model}" placeholder="例如 deepseek-chat / gpt-4o" style="height:38px; border-radius:8px; font-size:12px;" />
         `
         }
       </div>
@@ -700,13 +705,18 @@ function renderVoiceSection() {
             </button>
           </div>
         </div>
-        <div class="form-group">
+              <div class="form-group">
           <label class="form-label">语音大模型 (Model)</label>
-          <select class="api-select" id="cfg-mm-model-select">
-            <option value="speech-01-turbo" ${config.minimax.model === "speech-01-turbo" ? "selected" : ""}>speech-01-turbo (低延迟·高性价比)</option>
-            <option value="speech-01-hd" ${config.minimax.model === "speech-01-hd" ? "selected" : ""}>speech-01-hd (高保真·丰富情感)</option>
-            <option value="speech-02-turbo" ${config.minimax.model === "speech-02-turbo" ? "selected" : ""}>speech-02-turbo (次世代语音)</option>
-          </select>
+          <div style="position:relative; width:100%;">
+            <select class="api-select" id="cfg-mm-model-select" style="width:100%; height:38px; padding:0 30px 0 10px; appearance:none; -webkit-appearance:none; background:#FFF; border:1.2px solid #E5E5E5; border-radius:8px; font-size:12px; font-weight:600; color:#111; outline:none;">
+              <option value="speech-01-turbo" ${config.minimax.model === "speech-01-turbo" ? "selected" : ""}>speech-01-turbo (低延迟·高性价比)</option>
+              <option value="speech-01-hd" ${config.minimax.model === "speech-01-hd" ? "selected" : ""}>speech-01-hd (高保真·丰富情感)</option>
+              <option value="speech-02-turbo" ${config.minimax.model === "speech-02-turbo" ? "selected" : ""}>speech-02-turbo (次世代语音)</option>
+            </select>
+            <div style="position:absolute; right:10px; top:50%; transform:translateY(-50%); pointer-events:none; color:#888; display:flex; align-items:center;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
         </div>
       `
           : `

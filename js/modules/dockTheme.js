@@ -629,12 +629,12 @@ export function renderDockThemeView(container) {
 
         <!-- 板块 2：19 大高奢组件库（支持折叠/展开与点击弹窗定制） -->
         <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--chat-ui-border, #EAEAEA);">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
             <div style="display:flex; align-items:center; gap:6px;">
               <span style="font-size: 10px; font-weight: 800; color: var(--chat-ui-text-sub, #666); letter-spacing: 0.5px;">2. CHAT 顶栏组件库 (19款)</span>
-              <span style="font-size: 8px; font-weight: 800; background: var(--chat-ui-border, #111); color: var(--chat-ui-bg, #FFF); padding: 1px 5px; border-radius: 3px;">已启用 ${activeWidgets.length}/2</span>
+              <span style="font-size: 8px; font-weight: 800; background: #111; color: #FFF; padding: 1px 5px; border-radius: 3px;">已启用 ${activeWidgets.length}/2</span>
             </div>
-            <button class="ins-card-action-btn" id="btn-toggle-widget-list-fold" style="padding: 3px 8px; font-size: 8.5px; font-weight: 800; background: var(--chat-ui-card-bg); border: 1px solid var(--chat-ui-border); color: var(--chat-ui-text-main);">
+            <button id="btn-toggle-widget-list-fold" style="flex-shrink:0; font-size:9px; font-weight:700; background:#F5F5F5; border:1px solid #DDD; border-radius:999px; padding:2px 8px; cursor:pointer; color:#333; outline:none;">
               ${isWidgetListExpanded ? "收起组件库 ▴" : "展开组件库 ▾"}
             </button>
           </div>

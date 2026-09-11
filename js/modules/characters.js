@@ -445,10 +445,10 @@ function renderCharacterFormView(container) {
               </span>
             </div>
 
-            <!-- 2. 关联世界书 -->
+                      <!-- 2. 关联世界书 -->
             <div class="ins-resource-picker-card" id="btn-pick-char-wb" style="
               background: #FAFAFA;
-              border: 1.2px solid ${charDraft.linkedWorldBook ? "#111" : "#EAEAEA"};
+              border: 1.2px solid ${(Array.isArray(charDraft.linkedWorldBook) ? charDraft.linkedWorldBook.length > 0 : charDraft.linkedWorldBook) ? '#111' : '#EAEAEA'};
               border-radius: 8px;
               padding: 9px 12px;
               display: flex;
@@ -464,19 +464,21 @@ function renderCharacterFormView(container) {
                 <div style="display:flex; flex-direction:column;">
                   <span style="font-size:8px; font-weight:700; color:#888;">关联世界书设定 (WorldBook)</span>
                   <span style="font-size:11px; font-weight:800; color:#111;" id="lbl-linked-wb-name">
-                    ${charDraft.linkedWorldBook || "未关联 (点击选择)"}
+                    ${Array.isArray(charDraft.linkedWorldBook) 
+                      ? (charDraft.linkedWorldBook.length > 0 ? `已关联 ${charDraft.linkedWorldBook.length} 本世界书` : '未关联 (点击选择)')
+                      : (charDraft.linkedWorldBook || '未关联 (点击选择)')}
                   </span>
                 </div>
               </div>
-              <span style="font-size:8px; font-weight:800; background:${charDraft.linkedWorldBook ? "#111" : "#FFF"}; color:${charDraft.linkedWorldBook ? "#FFF" : "#111"}; border:1px solid #111; padding:2px 8px; border-radius:4px;">
-                ${charDraft.linkedWorldBook ? "已绑定 ✎" : "选择 +"}
+              <span style="font-size:8px; font-weight:800; background:${(Array.isArray(charDraft.linkedWorldBook) ? charDraft.linkedWorldBook.length > 0 : charDraft.linkedWorldBook) ? '#111' : '#FFF'}; color:${(Array.isArray(charDraft.linkedWorldBook) ? charDraft.linkedWorldBook.length > 0 : charDraft.linkedWorldBook) ? '#FFF' : '#111'}; border:1px solid #111; padding:2px 8px; border-radius:4px;">
+                ${(Array.isArray(charDraft.linkedWorldBook) ? charDraft.linkedWorldBook.length > 0 : charDraft.linkedWorldBook) ? '已绑定 ✎' : '选择 +'}
               </span>
             </div>
 
             <!-- 3. 关联表情包 -->
             <div class="ins-resource-picker-card" id="btn-pick-char-sticker" style="
               background: #FAFAFA;
-              border: 1.2px solid ${charDraft.linkedStickerPack ? "#111" : "#EAEAEA"};
+              border: 1.2px solid ${(Array.isArray(charDraft.linkedStickerPack) ? charDraft.linkedStickerPack.length > 0 : charDraft.linkedStickerPack) ? '#111' : '#EAEAEA'};
               border-radius: 8px;
               padding: 9px 12px;
               display: flex;
@@ -492,12 +494,14 @@ function renderCharacterFormView(container) {
                 <div style="display:flex; flex-direction:column;">
                   <span style="font-size:8px; font-weight:700; color:#888;">关联专属表情包 (Stickers)</span>
                   <span style="font-size:11px; font-weight:800; color:#111;" id="lbl-linked-sticker-name">
-                    ${charDraft.linkedStickerPack || "未关联 (点击选择)"}
+                    ${Array.isArray(charDraft.linkedStickerPack) 
+                      ? (charDraft.linkedStickerPack.length > 0 ? `已关联 ${charDraft.linkedStickerPack.length} 个表情包组` : '未关联 (点击选择)')
+                      : (charDraft.linkedStickerPack || '未关联 (点击选择)')}
                   </span>
                 </div>
               </div>
-              <span style="font-size:8px; font-weight:800; background:${charDraft.linkedStickerPack ? "#111" : "#FFF"}; color:${charDraft.linkedStickerPack ? "#FFF" : "#111"}; border:1px solid #111; padding:2px 8px; border-radius:4px;">
-                ${charDraft.linkedStickerPack ? "已绑定 ✎" : "选择 +"}
+              <span style="font-size:8px; font-weight:800; background:${(Array.isArray(charDraft.linkedStickerPack) ? charDraft.linkedStickerPack.length > 0 : charDraft.linkedStickerPack) ? '#111' : '#FFF'}; color:${(Array.isArray(charDraft.linkedStickerPack) ? charDraft.linkedStickerPack.length > 0 : charDraft.linkedStickerPack) ? '#FFF' : '#111'}; border:1px solid #111; padding:2px 8px; border-radius:4px;">
+                ${(Array.isArray(charDraft.linkedStickerPack) ? charDraft.linkedStickerPack.length > 0 : charDraft.linkedStickerPack) ? '已绑定 ✎' : '选择 +'}
               </span>
             </div>
           </div>
@@ -546,70 +550,57 @@ function bindCharacterFormEvents(container) {
     };
   }
 
-  // 1. 选择 User 身份弹窗
-  const pickUserBtn = container.querySelector("#btn-pick-char-user");
+   // 1. 选择 User 身份弹窗 (单选：每个 Char 绑定 1 个 User，User 可复用于多个 Char)
+  const pickUserBtn = container.querySelector('#btn-pick-char-user');
   if (pickUserBtn) {
     pickUserBtn.onclick = () => {
-      const userList = JSON.parse(
-        localStorage.getItem("mini_user_personas_full") || "[]",
-      );
+      const userList = JSON.parse(localStorage.getItem('mini_user_personas_full') || '[]');
       openResourceDrawerModal(
-        "选择关联 User 身份",
-        userList.map((u) => ({
-          id: u.name,
-          name: u.name,
-          desc: u.occupation || u.gender,
-          avatar: u.avatarUrl,
-        })),
+        '选择关联 User 身份',
+        userList.map(u => ({ id: u.name, name: u.name, desc: u.occupation || u.gender, avatar: u.avatarUrl })),
+        charDraft.linkedUserPersona,
+        false, // false = 单选
         (selectedId) => {
           charDraft.linkedUserPersona = selectedId;
           renderCharacterFormView(container);
-        },
+        }
       );
     };
   }
 
-  // 2. 选择世界书弹窗
-  const pickWbBtn = container.querySelector("#btn-pick-char-wb");
+  // 2. 选择世界书设定弹窗 (支持多选)
+  const pickWbBtn = container.querySelector('#btn-pick-char-wb');
   if (pickWbBtn) {
     pickWbBtn.onclick = () => {
-      const wbList = JSON.parse(
-        localStorage.getItem("mini_worldbooks") || "[]",
-      );
+      const wbList = JSON.parse(localStorage.getItem('mini_worldbooks') || '[]');
       openResourceDrawerModal(
-        "选择关联世界书设定",
-        wbList.map((wb) => ({
-          id: wb.id || wb.name,
-          name: wb.name || wb.title,
-          desc: `${wb.entries?.length || 0} 条规则词条`,
-        })),
-        (selectedId) => {
-          charDraft.linkedWorldBook = selectedId;
+        '选择关联世界书设定',
+        wbList.map(wb => ({ id: wb.id || wb.name, name: wb.name || wb.title, desc: `${wb.entries?.length || 0} 条规则词条` })),
+        charDraft.linkedWorldBook,
+        true, // true = 多选
+        (selectedList) => {
+          charDraft.linkedWorldBook = selectedList;
           renderCharacterFormView(container);
-        },
+        }
       );
     };
   }
 
-  // 3. 选择专属表情包弹窗
-  const pickStickerBtn = container.querySelector("#btn-pick-char-sticker");
+  // 3. 选择专属表情包弹窗 (支持多选)
+  const pickStickerBtn = container.querySelector('#btn-pick-char-sticker');
   if (pickStickerBtn) {
     pickStickerBtn.onclick = () => {
-      const vault = JSON.parse(
-        localStorage.getItem("mini_sticker_vault") || "{}",
-      );
-      const groups = vault.groups || [{ id: "abstract", name: "抽象表情包" }];
+      const vault = JSON.parse(localStorage.getItem('mini_sticker_vault') || '{}');
+      const groups = vault.groups || [];
       openResourceDrawerModal(
-        "选择关联专属表情包分组",
-        groups.map((g) => ({
-          id: g.name,
-          name: g.name,
-          desc: "专属表情包图库",
-        })),
-        (selectedId) => {
-          charDraft.linkedStickerPack = selectedId;
+        '选择关联专属表情包分组',
+        groups.map(g => ({ id: g.id, name: g.name, desc: '专属表情包图库' })),
+        charDraft.linkedStickerPack,
+        true, // true = 多选
+        (selectedList) => {
+          charDraft.linkedStickerPack = selectedList;
           renderCharacterFormView(container);
-        },
+        }
       );
     };
   }
@@ -625,48 +616,104 @@ function bindCharacterFormEvents(container) {
       .replace(/'/g, "&#039;");
   }
 
-  // 通用 INS 风格资源选择弹出抽屉函数
-    function openResourceDrawerModal(title, items, onSelect) {
+    // 通用 INS 风格资源选择弹出抽屉函数（支持单选与多选）
+  function openResourceDrawerModal(title, items, currentSelected, isMulti, onConfirm) {
+    let selectedSet = new Set(
+      isMulti 
+        ? (Array.isArray(currentSelected) ? currentSelected : (currentSelected ? [currentSelected] : []))
+        : (currentSelected ? [currentSelected] : [])
+    );
+
     const overlay = document.createElement('div');
     overlay.className = 'sticker-modal-overlay';
-    overlay.innerHTML = `
-      <div class="sticker-modal-card" style="max-width:320px; max-height:80vh; display:flex; flex-direction:column; gap:10px;">
-        <div class="sticker-modal-header">
-          <span class="sticker-modal-title" style="font-size:13px; font-weight:800;">${title}</span>
-          <button class="sticker-modal-close" id="btn-close-resource-modal">×</button>
-        </div>
-        <div style="overflow-y:auto; display:flex; flex-direction:column; gap:8px; max-height:300px; padding-right:2px;">
-          <!-- 解除绑定选项 -->
-          <div class="ins-drawer-opt-item" data-id="" style="padding:8px 12px; background:#FAFAFA; border:1px dashed #CCC; border-radius:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
-            <span style="font-size:11px; font-weight:600; color:#777;">不关联 (解除绑定)</span>
-            <span style="font-size:9px; color:#999; border:1px solid #DDD; padding:2px 6px; border-radius:4px;">清空</span>
+    
+    function renderContent() {
+      overlay.innerHTML = `
+        <div class="sticker-modal-card" style="max-width:330px; max-height:85vh; display:flex; flex-direction:column; gap:10px;">
+          <div class="sticker-modal-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="sticker-modal-title" style="font-size:13px; font-weight:800;">${title} ${isMulti ? '<span style="font-size:10px; color:#888; font-weight:normal;">(可多选)</span>' : ''}</span>
+            <button class="sticker-modal-close" id="btn-close-resource-modal">×</button>
+          </div>
+          
+          <div style="overflow-y:auto; display:flex; flex-direction:column; gap:8px; max-height:300px; padding-right:2px;">
+            <!-- 清空/解除绑定 -->
+            <div class="ins-drawer-opt-clear" style="padding:8px 12px; background:#FAFAFA; border:1px dashed #CCC; border-radius:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+              <span style="font-size:11px; font-weight:600; color:#777;">不关联 (清空已选)</span>
+              <span style="font-size:9px; color:#999; border:1px solid #DDD; padding:2px 6px; border-radius:4px;">清空</span>
+            </div>
+
+            ${items.map(item => {
+              const isChecked = selectedSet.has(item.id);
+              return `
+                <div class="ins-drawer-opt-item" data-id="${item.id}" style="padding:8px 12px; background:${isChecked ? '#F8F9FA' : '#FFF'}; border:1.5px solid ${isChecked ? '#111' : '#EBEBEB'}; border-radius:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:10px;">
+                  <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+                    ${item.avatar ? `<div style="width:26px; height:26px; border-radius:50%; background:#f0f0f0; background-image:url('${item.avatar}'); background-size:cover; background-position:center; border:1px solid #ddd; flex-shrink:0;"></div>` : ''}
+                    <div style="display:flex; flex-direction:column; overflow:hidden;">
+                      <span style="font-size:11.5px; font-weight:700; color:#111; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(item.name)}</span>
+                      ${item.desc ? `<span style="font-size:8.5px; color:#888; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(item.desc)}</span>` : ''}
+                    </div>
+                  </div>
+                  <span style="font-size:9.5px; font-weight:700; color:${isChecked ? '#FFF' : '#111'}; background:${isChecked ? '#111' : '#F0F0F0'}; padding:4px 10px; border-radius:999px; flex-shrink:0; pointer-events:none;">
+                    ${isChecked ? '✓ 已选' : (isMulti ? '+ 选择' : '选择')}
+                  </span>
+                </div>
+              `;
+            }).join('')}
           </div>
 
-          ${items.map(item => `
-            <div class="ins-drawer-opt-item" data-id="${item.id}" style="padding:8px 12px; background:#FFF; border:1.2px solid #E5E5E5; border-radius:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:10px;">
-              <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
-                ${item.avatar ? `<div style="width:26px; height:26px; border-radius:50%; background:#f0f0f0; background-image:url('${item.avatar}'); background-size:cover; background-position:center; border:1px solid #ddd; flex-shrink:0;"></div>` : ''}
-                <div style="display:flex; flex-direction:column; overflow:hidden;">
-                  <span style="font-size:11.5px; font-weight:700; color:#111; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(item.name)}</span>
-                  ${item.desc ? `<span style="font-size:8.5px; color:#888; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(item.desc)}</span>` : ''}
-                </div>
-              </div>
-              <span style="font-size:9.5px; font-weight:700; color:#FFF; background:#111; padding:4px 10px; border-radius:999px; flex-shrink:0; pointer-events:none;">选择</span>
+          ${isMulti ? `
+            <div style="display:flex; gap:8px; margin-top:4px;">
+              <button id="btn-confirm-resource-modal" style="flex:1; background:#111; color:#fff; border:none; padding:9px 0; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;">
+                确认选择 (${selectedSet.size})
+              </button>
             </div>
-          `).join('')}
+          ` : ''}
         </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
+      `;
 
-    overlay.querySelector('#btn-close-resource-modal').onclick = () => overlay.remove();
-    overlay.querySelectorAll('.ins-drawer-opt-item').forEach(el => {
-      el.onclick = () => {
-        const id = el.getAttribute('data-id');
-        overlay.remove();
-        onSelect(id);
+      // 绑定关闭
+      overlay.querySelector('#btn-close-resource-modal').onclick = () => overlay.remove();
+      
+      // 绑定清空
+      overlay.querySelector('.ins-drawer-opt-clear').onclick = () => {
+        selectedSet.clear();
+        if (!isMulti) {
+          overlay.remove();
+          onConfirm('');
+        } else {
+          renderContent();
+        }
       };
-    });
+
+      // 绑定列表项点击
+      overlay.querySelectorAll('.ins-drawer-opt-item').forEach(el => {
+        el.onclick = () => {
+          const id = el.getAttribute('data-id');
+          if (isMulti) {
+            if (selectedSet.has(id)) selectedSet.delete(id);
+            else selectedSet.add(id);
+            renderContent();
+          } else {
+            overlay.remove();
+            onConfirm(id);
+          }
+        };
+      });
+
+      // 绑定多选确认
+      if (isMulti) {
+        const confirmBtn = overlay.querySelector('#btn-confirm-resource-modal');
+        if (confirmBtn) {
+          confirmBtn.onclick = () => {
+            overlay.remove();
+            onConfirm(Array.from(selectedSet));
+          };
+        }
+      }
+    }
+
+    renderContent();
+    document.body.appendChild(overlay);
   }
 
   const detailedTextarea = container.querySelector("#form-char-detailed-info");
